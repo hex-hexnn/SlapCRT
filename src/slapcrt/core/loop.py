@@ -158,6 +158,7 @@ class AgentLoop:
                 tokens_out = 0
                 cache_read: int | None = None
 
+                turn_started = time.perf_counter()
                 async for block in selection.provider.stream(req, session.signal):
                     if isinstance(block, TextBlock):
                         turn_text += block.text
@@ -173,6 +174,7 @@ class AgentLoop:
                         if block.cache_read_tokens is not None:
                             cache_read = (cache_read or 0) + block.cache_read_tokens
 
+                turn_latency_ms = round((time.perf_counter() - turn_started) * 1000)
                 cost_usd = calculate_cost_usd(
                     input_tokens=tokens_in,
                     output_tokens=tokens_out,
@@ -188,6 +190,8 @@ class AgentLoop:
                     tokens_in=tokens_in,
                     tokens_out=tokens_out,
                     cost_usd=cost_usd,
+                    cache_read_tokens=cache_read,
+                    latency_ms=turn_latency_ms,
                 )
 
                 if tool_calls:

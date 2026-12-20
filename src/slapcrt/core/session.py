@@ -164,6 +164,8 @@ class SessionController:
         tokens_in: int,
         tokens_out: int,
         cost_usd: float,
+        cache_read_tokens: int | None = None,
+        latency_ms: int | None = None,
     ) -> None:
         """Updates the session cost counters, writes a row to the `turns` table and emits `model_stream`."""
         self.usage.turns = seq
@@ -184,18 +186,22 @@ class SessionController:
                 )
             )
 
-        self.emit(
-            {
-                "type": "model_stream",
-                "turn": seq,
-                "model": model,
-                "providerId": provider_id,
-                "text": text,
-                "tokensIn": tokens_in,
-                "tokensOut": tokens_out,
-                "costUsd": cost_usd,
-            }
-        )
+        payload: dict[str, Any] = {
+            "type": "model_stream",
+            "turn": seq,
+            "model": model,
+            "providerId": provider_id,
+            "text": text,
+            "tokensIn": tokens_in,
+            "tokensOut": tokens_out,
+            "costUsd": cost_usd,
+        }
+        if cache_read_tokens is not None:
+            payload["cacheReadTokens"] = cache_read_tokens
+        if latency_ms is not None:
+            payload["latencyMs"] = latency_ms
+
+        self.emit(payload)
 
     async def checkpoint(self, label: str = "milestone") -> str | None:
         """Creates a Git commit as a checkpoint and records its SHA hash in SQLite and JSONL."""
