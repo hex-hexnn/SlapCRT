@@ -27,10 +27,9 @@
 [Terminal UI](#terminal-ui--percussive-maintenance) •
 [CLI & Slash Commands](#cli--slash-commands)
 
-<!-- Add your TUI screenshot here:
-<br/>
-<img src="docs/screenshot.png" alt="SlapCRT Terminal UI" width="880" />
--->
+<img width="1891" height="966" alt="image" src="https://github.com/user-attachments/assets/ad8bfa9d-20e1-42ba-b2c8-441080bb0927" />
+
+
 
 </div>
 
