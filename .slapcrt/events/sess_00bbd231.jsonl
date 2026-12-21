@@ -1,3 +1,0 @@
-{"type": "checkpoint", "turn": 0, "sha": "968862db09922619d889fa051f9ba743619d621d", "label": "halt:user_abort", "t": 1797806820705, "session": "sess_00bbd231"}
-{"type": "state_change", "turn": 0, "from": "IDLE", "to": "HALTED", "t": 1797806820710, "session": "sess_00bbd231"}
-{"type": "circuit_breaker", "turn": 0, "reason": "user_abort", "details": "Ctrl+C emergency stop", "checkpointSha": "968862db09922619d889fa051f9ba743619d621d", "t": 1797806820712, "session": "sess_00bbd231"}
