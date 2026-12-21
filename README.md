@@ -53,17 +53,16 @@ Every task starts on your configured **cheap** tier (`L0`). Whenever verificatio
 - **`L1`:** Injects a strict corrective system prompt forbidding guessing or placeholders.
 - **`L2`:** Raises temperature and reasoning effort to break out of repetitive errors.
 - **`L3`:** Routes that stuck step to your configured `frontier` model.
-- **Auto-Reset:** Automatically drops back to `L0` once verification passes (or anytime via `/reset`).
+- **Auto-Reset & Partial Progress:** Automatically drops back to `L0` once verification passes (or via `/reset`). When tests show measurable progress between turns, the harness sends compact failure deltas and holds the current tier instead of escalating prematurely.
 
 ### 2. Deterministic Validation Gates (`ValidationGate`)
 - **Post-Tool Gate:** Verifies modified files exist on disk, are non-empty, and rejects lazy `"..."` overwrites.
-- **Completion Gate:** Blocks `COMPLETED` until required files exist, optional JSON schemas validate, and your configured test command (`--test-cmd`) exits cleanly.
+- **Completion Gate:** Blocks `COMPLETED` until required files exist, optional JSON schemas validate, any explicit multi-step plan (`update_plan`) has all steps marked `done`/`skipped`, and your configured test command (`--test-cmd`) exits cleanly.
 
-### 3. Safety & Circuit Breakers (`BudgetGuard` + `LoopDetector` + `PolicyEngine` + `GitCheckpointer`)
-- **Budget & Turn Caps:** Enforces per-run USD caps (`--budget`), rolling daily SQLite spend limits, and max turn limits.
-- **Loop Detection:** Halts on repeated identical tool calls or `A ↔ B` oscillations.
-- **Cross-Platform Policy Engine:** Blocks path traversal, sensitive files, and destructive shell commands across POSIX and Windows PowerShell, with live `[Y/N]` Human-in-the-Loop approval prompts for risky actions.
-- **Git Checkpoints:** Snapshots the workspace before halting so sessions can be inspected or resumed.
+### 3. Safety, Approval Modes & Background Processes
+- **Approval Modes (`--mode` / `/mode`):** Switch between `guarded` (ask before every edit/shell action), `auto` (auto-allow workspace edits & tests, ask for risky/background actions), and `overdrive` (auto-allow workspace actions while keeping `critical_deny` active). Decision cards support `[Y]` Approve Once, `[A]` Always in Session, and `[N]` Reject.
+- **Background Processes (`bg_start` / `bg_logs` / `bg_stop`):** Manage long-running dev servers or watchers with bounded log buffers and automatic cleanup on `ESC` / halt or session exit.
+- **Budget, Loops & Git Checkpoints:** Enforces per-run and daily USD caps (`--budget`), halts on repeated tool-call loops, blocks destructive POSIX/PowerShell commands, and creates Git checkpoints before halting.
 
 ---
 
@@ -150,6 +149,7 @@ python slapcrt.py -p "Fix failing edge case in parser.py" --test-cmd "pytest -q"
 | `--test-cmd "<cmd>"` | Require `<cmd>` to pass before allowing completion |
 | `--json` | Require valid JSON final output |
 | `--budget <usd>` | Hard per-session USD spend limit |
+| `--mode <id>` | Approval mode: `guarded` (`review`), `auto`, or `overdrive` (`turbo`) |
 | `--theme <id>` / `--mascot <id>` | Select TUI theme (`obsidian-amber`, `cyber-neon`, `clean-slate`) or mascot (`crt`, `octo`) |
 | `--resume <session_id>` | Replay JSONL event log and restore Git checkpoint |
 | `--mock` / `--demo` | Run offline with deterministic `MockProvider` |
@@ -160,6 +160,7 @@ python slapcrt.py -p "Fix failing edge case in parser.py" --test-cmd "pytest -q"
 | :--- | :--- |
 | `/slap [0\|1\|2\|3\|reset]` | Manually escalate tier or reset to `L0` |
 | `/reset` | Drop back to `L0` (`cheap`) and clear the slap banner |
+| `/mode [guarded\|auto\|overdrive]` | Switch action approval mode (`review` and `turbo` aliases supported) |
 | `/run [cmd]` or `!<cmd>` | Run a command or the last created/edited file directly |
 | `/gates [json \| test <cmd> \| off]` | Inspect or configure `ValidationGate` rules |
 | `/ladder` / `/budget [usd]` | Inspect active routing ladder or update USD cap |

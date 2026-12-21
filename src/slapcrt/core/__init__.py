@@ -20,9 +20,10 @@ from .persistence import (
     SqliteSessionRepository,
     TurnRecord,
 )
+from .plan_tool import create_plan_tool
 from .router import ModelRouter, RoutedModelSelection
-from .session import LEGAL_TRANSITIONS, SessionController, SessionUsageTotals
-from .validation import GateRulesConfig, GateVerdict, ValidationGate
+from .session import LEGAL_TRANSITIONS, PlanStep, SessionController, SessionUsageTotals
+from .validation import GateRulesConfig, GateVerdict, ParsedTestSummary, ValidationGate
 
 __all__ = [
     "AgentLoop",
@@ -49,6 +50,8 @@ __all__ = [
     "LoopDetector",
     "MemoryStore",
     "ModelRouter",
+    "ParsedTestSummary",
+    "PlanStep",
     "RoutedModelSelection",
     "SessionController",
     "SessionEvent",
@@ -59,4 +62,5 @@ __all__ = [
     "TurnRecord",
     "ValidationGate",
     "create_memory_tools",
+    "create_plan_tool",
 ]

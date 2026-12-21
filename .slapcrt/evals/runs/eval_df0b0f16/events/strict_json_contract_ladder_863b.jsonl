@@ -1,0 +1,12 @@
+{"type": "state_change", "turn": 0, "from": "IDLE", "to": "RUNNING", "t": 1797808633468, "session": "strict_json_contract_ladder_863b"}
+{"type": "user_message", "turn": 1, "text": "Inspect config.py and return ONLY valid JSON with keys: status ('ok'), file ('config.py'), and port (integer).", "t": 1797808633468, "session": "strict_json_contract_ladder_863b"}
+{"type": "model_stream", "turn": 1, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "The configured port in config.py is 8080.", "tokensIn": 500, "tokensOut": 25, "costUsd": 0.00016225, "cacheReadTokens": 200, "latencyMs": 0, "t": 1797808633470, "session": "strict_json_contract_ladder_863b"}
+{"type": "state_change", "turn": 1, "from": "RUNNING", "to": "VALIDATING", "t": 1797808633471, "session": "strict_json_contract_ladder_863b"}
+{"type": "validation", "turn": 1, "gate": "json", "verdict": "fail", "details": "Final output must be valid JSON (Expecting value: line 1 column 1 (char 0)).", "t": 1797808633471, "session": "strict_json_contract_ladder_863b"}
+{"type": "state_change", "turn": 1, "from": "VALIDATING", "to": "ESCALATING", "t": 1797808633471, "session": "strict_json_contract_ladder_863b"}
+{"type": "escalation", "turn": 1, "level": 1, "from": "eval-haiku-cheap", "to": "eval-haiku-cheap", "trigger": "Final output must be valid JSON (Expecting value: line 1 column 1 (char 0)).", "t": 1797808633471, "session": "strict_json_contract_ladder_863b"}
+{"type": "state_change", "turn": 1, "from": "ESCALATING", "to": "RUNNING", "t": 1797808633471, "session": "strict_json_contract_ladder_863b"}
+{"type": "model_stream", "turn": 2, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "{\"status\": \"ok\", \"file\": \"config.py\", \"port\": 8080}", "tokensIn": 640, "tokensOut": 40, "costUsd": 0.0002214, "cacheReadTokens": 380, "latencyMs": 0, "t": 1797808633473, "session": "strict_json_contract_ladder_863b"}
+{"type": "state_change", "turn": 2, "from": "RUNNING", "to": "VALIDATING", "t": 1797808633474, "session": "strict_json_contract_ladder_863b"}
+{"type": "validation", "turn": 2, "gate": "completion", "verdict": "pass", "details": null, "t": 1797808633474, "session": "strict_json_contract_ladder_863b"}
+{"type": "state_change", "turn": 2, "from": "VALIDATING", "to": "COMPLETED", "t": 1797808633474, "session": "strict_json_contract_ladder_863b"}

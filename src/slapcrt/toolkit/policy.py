@@ -23,6 +23,10 @@ from typing import Any, Literal
 from .sandbox import is_path_inside_cwd, is_sensitive_path
 
 PolicyDecisionKind = Literal["allow", "ask", "deny", "critical_deny"]
+ApprovalMode = Literal["guarded", "auto", "overdrive"]
+
+GUARDED_ASK_TOOLS = {"write_file", "edit_file", "bash", "bg_start", "bg_stop"}
+AUTO_ASK_TOOLS = {"bg_start"}
 
 DECISION_PRECEDENCE: dict[PolicyDecisionKind, int] = {
     "critical_deny": 4,
@@ -129,11 +133,25 @@ class PolicyEngine:
         network_allowlist: list[str] | None = None,
         custom_rules: list[PolicyRule] | None = None,
         allow_dotenv_read: bool = False,
+        approval_mode: ApprovalMode = "auto",
     ) -> None:
         self._denied_tools = set(denied_tools or [])
         self._network_allowlist = {h.lower() for h in (network_allowlist or [])}
         self._custom_rules = list(custom_rules or [])
         self._allow_dotenv_read = allow_dotenv_read
+        self._approval_mode: ApprovalMode = approval_mode
+        self._session_allowlist: set[str] = set()
+
+    @property
+    def approval_mode(self) -> ApprovalMode:
+        return self._approval_mode
+
+    def set_approval_mode(self, mode: ApprovalMode) -> None:
+        self._approval_mode = mode
+
+    def allow_tool_for_session(self, tool_name: str) -> None:
+        """Grants session-wide approval for a tool (triggered by `[A]` on the decision card)."""
+        self._session_allowlist.add(tool_name)
 
     def is_tool_allowed_in_prompt(self, tool_name: str) -> bool:
         """Pre-filtering: strips blocked tools before they reach the `tools` schema in the LLM request."""
@@ -231,10 +249,29 @@ class PolicyEngine:
                         )
                     )
 
-        # 3. Check the `git` tool
-        if tool_name == "git" and tool_input.get("action") == "commit":
+        # 3. Check the `git` tool and approval-mode requirements
+        if tool_name == "git" and tool_input.get("action") in ("commit", "add"):
+            if tool_input.get("action") == "commit" or self._approval_mode == "guarded":
+                candidates.append(
+                    PolicyEvaluation(
+                        decision="ask",
+                        reason=f"Git {tool_input.get('action')} requires human approval",
+                    )
+                )
+
+        if self._approval_mode == "guarded" and tool_name in GUARDED_ASK_TOOLS:
             candidates.append(
-                PolicyEvaluation(decision="ask", reason="Git commit requires human approval")
+                PolicyEvaluation(
+                    decision="ask",
+                    reason=f'Guarded mode requires approval before running "{tool_name}"',
+                )
+            )
+        elif self._approval_mode == "auto" and tool_name in AUTO_ASK_TOOLS:
+            candidates.append(
+                PolicyEvaluation(
+                    decision="ask",
+                    reason=f'Auto mode requires approval before starting background process ("{tool_name}")',
+                )
             )
 
         # 4. User-defined rules
@@ -250,4 +287,12 @@ class PolicyEngine:
         for cand in candidates:
             if DECISION_PRECEDENCE[cand.decision] > DECISION_PRECEDENCE[winner.decision]:
                 winner = cand
+
+        # In `overdrive` mode (or when the user pressed [A] Always for this tool), downgrade `ask` -> `allow`
+        # while NEVER downgrading `critical_deny` or `deny`!
+        if winner.decision == "ask" and (
+            self._approval_mode == "overdrive" or tool_name in self._session_allowlist
+        ):
+            return PolicyEvaluation(decision="allow")
+
         return winner

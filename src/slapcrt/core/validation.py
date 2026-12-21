@@ -26,6 +26,47 @@ from ..toolkit.sandbox import SandboxRunner, resolve_sandboxed_path
 from .events import GateKind
 
 FENCED_JSON_RE = re.compile(r"^```(?:json)?\s*([\s\S]*?)\s*```$", re.I)
+PYTEST_PASSED_RE = re.compile(r"(\d+)\s+passed\b", re.I)
+PYTEST_FAILED_RE = re.compile(r"(\d+)\s+(?:failed|error|errors)\b", re.I)
+PYTEST_FAILED_LINE_RE = re.compile(r"^FAILED\s+(.+)$", re.M)
+UNITTEST_RAN_RE = re.compile(r"Ran\s+(\d+)\s+tests?\b", re.I)
+UNITTEST_FAIL_RE = re.compile(r"(?:failures|errors)=(\d+)", re.I)
+
+
+@dataclass(slots=True)
+class ParsedTestSummary:
+    """Structured test count snapshot parsed from pytest/unittest output for delta tracking."""
+
+    passed: int
+    failed: int
+    failed_names: list[str]
+
+    @property
+    def total(self) -> int:
+        return self.passed + self.failed
+
+
+def _parse_test_summary(output: str) -> ParsedTestSummary | None:
+    """Extracts passed/failed counts and failing test identifiers from pytest or unittest output."""
+    passed = 0
+    failed = 0
+    failed_names = [m.group(1).strip() for m in PYTEST_FAILED_LINE_RE.finditer(output)]
+
+    p_match = PYTEST_PASSED_RE.search(output)
+    f_matches = PYTEST_FAILED_RE.findall(output)
+    if p_match or f_matches:
+        passed = int(p_match.group(1)) if p_match else 0
+        failed = sum(int(x) for x in f_matches)
+        return ParsedTestSummary(passed=passed, failed=failed, failed_names=failed_names[:10])
+
+    u_ran = UNITTEST_RAN_RE.search(output)
+    if u_ran:
+        total = int(u_ran.group(1))
+        failed = sum(int(x) for x in UNITTEST_FAIL_RE.findall(output))
+        passed = max(0, total - failed)
+        return ParsedTestSummary(passed=passed, failed=failed, failed_names=failed_names[:10])
+
+    return None
 
 
 @dataclass(slots=True)
@@ -33,6 +74,7 @@ class GateVerdict:
     passed: bool
     gate: GateKind
     details: str | None = None
+    made_progress: bool = False
 
 
 @dataclass(slots=True)
@@ -55,6 +97,10 @@ class ValidationGate:
     ) -> None:
         self._config = config
         self._runner = runner or SandboxRunner()
+        self._last_test_summary: ParsedTestSummary | None = None
+
+    def reset_test_history(self) -> None:
+        self._last_test_summary = None
 
     def get_rules(self) -> GateRulesConfig:
         return self._config
@@ -128,7 +174,30 @@ class ValidationGate:
 
         return GateVerdict(passed=True, gate="post_tool")
 
-    async def completion_gate(self, final_text: str) -> GateVerdict:
+    async def completion_gate(
+        self,
+        final_text: str,
+        plan_steps: list[Any] | None = None,
+    ) -> GateVerdict:
+        # 0. Check explicit plan completion (only when the agent created a plan)
+        if plan_steps:
+            unfinished = [
+                getattr(s, "title", s.get("title", "unnamed") if isinstance(s, dict) else str(s))
+                for s in plan_steps
+                if (getattr(s, "status", s.get("status") if isinstance(s, dict) else None))
+                not in ("done", "skipped")
+            ]
+            if unfinished:
+                preview = "; ".join(unfinished[:5])
+                return GateVerdict(
+                    passed=False,
+                    gate="completion",
+                    details=(
+                        f"Plan still has {len(unfinished)} unfinished step(s): {preview}. "
+                        "Finish them and update the plan with `update_plan` before completing."
+                    ),
+                )
+
         # 1. Check the required output files
         if self._config.required_files:
             base = Path(self._config.cwd)
@@ -176,13 +245,57 @@ class ValidationGate:
 
     async def _run_test_gate(self, command: str) -> GateVerdict:
         res = await self._runner.run_shell(command, cwd=self._config.cwd, timeout_sec=60.0)
+        combined_full = "\n".join(p for p in (res.stdout.strip(), res.stderr.strip()) if p)
         if res.exit_code != 0:
-            combined = "\n".join(p for p in (res.stdout.strip(), res.stderr.strip()) if p)[:800]
+            cur = _parse_test_summary(combined_full)
+            prev = self._last_test_summary
+            made_progress = False
+            delta_header = ""
+
+            if cur is not None:
+                self._last_test_summary = cur
+                if prev is not None:
+                    if cur.passed > prev.passed or (
+                        cur.total == prev.total and cur.failed < prev.failed
+                    ):
+                        made_progress = True
+                        delta_header = (
+                            f"[PROGRESS: {prev.passed}/{prev.total} -> {cur.passed}/{cur.total} passed, "
+                            f"{cur.failed} remaining] "
+                        )
+                    elif cur.passed < prev.passed or cur.failed > prev.failed:
+                        delta_header = (
+                            f"[REGRESSION: {prev.passed}/{prev.total} -> {cur.passed}/{cur.total} passed] "
+                        )
+                    else:
+                        delta_header = (
+                            f"[NO PROGRESS: still {cur.passed}/{cur.total} passed, {cur.failed} failed] "
+                        )
+                else:
+                    delta_header = f"[{cur.passed}/{cur.total} passed, {cur.failed} failed] "
+
+                if cur.failed_names:
+                    failed_list = "\n".join(f"- {name}" for name in cur.failed_names)
+                    tail_err = combined_full[-450:]
+                    details = (
+                        f"Test gate failed (exit {res.exit_code}) {delta_header}\n"
+                        f"Failing tests:\n{failed_list}\n\nTail:\n{tail_err}"
+                    )
+                    return GateVerdict(
+                        passed=False,
+                        gate="tests",
+                        details=details[:1000],
+                        made_progress=made_progress,
+                    )
+
             return GateVerdict(
                 passed=False,
                 gate="tests",
-                details=f"Test gate failed (exit {res.exit_code}): {combined or command}",
+                details=f"Test gate failed (exit {res.exit_code}) {delta_header}{combined_full[:750] or command}",
+                made_progress=made_progress,
             )
+
+        self._last_test_summary = None
         return GateVerdict(passed=True, gate="tests")
 
 

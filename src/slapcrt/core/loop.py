@@ -318,6 +318,7 @@ class AgentLoop:
                                 next_turn,
                                 selection.model,
                                 verdict.details or "post_tool validation failed",
+                                made_progress=verdict.made_progress,
                             )
                             if not cont:
                                 break
@@ -351,10 +352,13 @@ class AgentLoop:
                         rules.completion_test_command
                         or rules.require_json_output
                         or rules.required_files
+                        or session.plan
                     )
                     if used_tools_in_run or has_active_rules:
                         session.transition("VALIDATING")
-                        verdict = await self._validation_gate.completion_gate(final_text)
+                        verdict = await self._validation_gate.completion_gate(
+                            final_text, plan_steps=session.plan
+                        )
                         session.emit(
                             {
                                 "type": "validation",
@@ -370,6 +374,7 @@ class AgentLoop:
                                 selection.model,
                                 verdict.details or "Completion gate failed",
                                 inject_user_feedback=True,
+                                made_progress=verdict.made_progress,
                             )
                             if not cont:
                                 break
@@ -427,6 +432,7 @@ class AgentLoop:
         current_model: str,
         trigger: str,
         inject_user_feedback: bool = False,
+        made_progress: bool = False,
     ) -> bool:
         session = self._session
         if self._escalation is None:
@@ -436,6 +442,17 @@ class AgentLoop:
                         role="user",
                         content=f"[VALIDATION FAILED] {trigger}. Fix the issue before completing the task.",
                     )
+                )
+            session.transition("RUNNING")
+            return True
+
+        if made_progress:
+            decision = self._escalation.on_partial_progress(
+                turn=turn, current_model=current_model, trigger=trigger
+            )
+            if decision.feedback_message:
+                session.messages.append(
+                    ChatMessage(role="user", content=decision.feedback_message)
                 )
             session.transition("RUNNING")
             return True

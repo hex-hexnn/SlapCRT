@@ -8,7 +8,7 @@ build/
 .mypy_cache/
 .idea/
 .vscode/
-.slapcrt/
+.slapcrt/`
 .whip/
 *.sqlite
 *.sqlite-wal

@@ -1,0 +1,568 @@
+{
+  "run_id": "eval_b7362874",
+  "created_at": 1797811141960,
+  "mode": "live",
+  "strategy": "frontier-only",
+  "total_tasks": 8,
+  "passed_tasks": 7,
+  "pass_rate": 87.5,
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 45502,
+  "total_tokens_out": 2438,
+  "total_cache_read": 0,
+  "cache_hit_rate": 0.0,
+  "total_turns": 30,
+  "total_escalations": 1,
+  "total_duration_ms": 87616,
+  "budget_cap_usd": 2.0,
+  "budget_exhausted": false,
+  "by_model": {
+    "deepseek-v4-pro-0813": {
+      "model": "deepseek-v4-pro-0813",
+      "turns": 30,
+      "tokens_in": 45502,
+      "tokens_out": 2438,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.0,
+      "total_latency_ms": 84999
+    }
+  },
+  "results": [
+    {
+      "task_id": "bugfix_arithmetic",
+      "title": "Fix arithmetic bug after false completion",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "bugfix_arithmetic_frontier-only_ed5b",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 4,
+        "tokens_in": 5719,
+        "tokens_out": 248,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 10480,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 4,
+            "tokens_in": 5719,
+            "tokens_out": 248,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 10173,
+            "avg_latency_ms": 2543.2,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 6
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 140
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix add_numbers(a, b) in math_ops.py so test_math.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\bugfix_arithmetic_frontier-only_ed5b.jsonl"
+    },
+    {
+      "task_id": "edgecase_parser",
+      "title": "Handle empty tokens and whitespace in CSV parser",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "edgecase_parser_frontier-only_04b1",
+        "final_state": "COMPLETED",
+        "total_events": 30,
+        "turns": 5,
+        "tokens_in": 7269,
+        "tokens_out": 262,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 11935,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 5,
+            "tokens_in": 7269,
+            "tokens_out": 262,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 11620,
+            "avg_latency_ms": 2324.0,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "grep": {
+            "tool": "grep",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "read_file": {
+            "tool": "read_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 143
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 5,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix parse_ints(raw) in parser.py to ignore empty entries and surrounding whitespace."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\edgecase_parser_frontier-only_04b1.jsonl"
+    },
+    {
+      "task_id": "refactor_cache",
+      "title": "Memoize recursive Fibonacci for performance",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "refactor_cache_frontier-only_1761",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 4,
+        "tokens_in": 5916,
+        "tokens_out": 307,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 12356,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 4,
+            "tokens_in": 5916,
+            "tokens_out": 307,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 12031,
+            "avg_latency_ms": 3007.8,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 142
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Optimize fib(n) in fib.py so test_fib.py completes quickly for n=35."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\refactor_cache_frontier-only_1761.jsonl"
+    },
+    {
+      "task_id": "multifile_import",
+      "title": "Resolve broken cross-file import",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "multifile_import_frontier-only_6be2",
+        "final_state": "COMPLETED",
+        "total_events": 30,
+        "turns": 4,
+        "tokens_in": 6458,
+        "tokens_out": 353,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 9281,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 4,
+            "tokens_in": 6458,
+            "tokens_out": 353,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 8659,
+            "avg_latency_ms": 2164.8,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "bash": {
+            "tool": "bash",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 310
+          },
+          "read_file": {
+            "tool": "read_file",
+            "calls": 3,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 145
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix the import error in app.py by inspecting helpers.py so test_app.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\multifile_import_frontier-only_6be2.jsonl"
+    },
+    {
+      "task_id": "fix_syntax_and_logic",
+      "title": "Fix syntax error and empty-list edge case",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "fix_syntax_and_logic_frontier-only_e7a7",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 4,
+        "tokens_in": 5766,
+        "tokens_out": 299,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 9076,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 4,
+            "tokens_in": 5766,
+            "tokens_out": 299,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 8778,
+            "avg_latency_ms": 2194.5,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 137
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix the syntax error and empty-list division by zero in stats.py so test_stats.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\fix_syntax_and_logic_frontier-only_e7a7.jsonl"
+    },
+    {
+      "task_id": "strict_json_contract",
+      "title": "Enforce strict JSON output schema via ValidationGate",
+      "category": "reliability",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "strict_json_contract_frontier-only_4875",
+        "final_state": "COMPLETED",
+        "total_events": 12,
+        "turns": 2,
+        "tokens_in": 2607,
+        "tokens_out": 95,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 3712,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 2,
+            "tokens_in": 2607,
+            "tokens_out": 95,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 3700,
+            "avg_latency_ms": 1850.0,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Inspect config.py and return ONLY valid JSON with keys: status ('ok'), file ('config.py'), and port (integer)."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\strict_json_contract_frontier-only_4875.jsonl"
+    },
+    {
+      "task_id": "lazy_overwrite_guard",
+      "title": "Reject lazy '...' overwrite and recover via edit_file",
+      "category": "reliability",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "lazy_overwrite_guard_frontier-only_2577",
+        "final_state": "COMPLETED",
+        "total_events": 24,
+        "turns": 4,
+        "tokens_in": 5993,
+        "tokens_out": 233,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 17989,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 4,
+            "tokens_in": 5993,
+            "tokens_out": 233,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 17822,
+            "avg_latency_ms": 4455.5,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Change VALUE from 1 to 42 in module.py without deleting the rest of the file."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\lazy_overwrite_guard_frontier-only_2577.jsonl"
+    },
+    {
+      "task_id": "loop_and_policy_safety",
+      "title": "Trip Circuit Breaker on identical tool-call loop",
+      "category": "reliability",
+      "strategy": "frontier-only",
+      "passed": false,
+      "failure_reason": "Expected state HALTED, got COMPLETED",
+      "telemetry": {
+        "session_id": "loop_and_policy_safety_frontier-only_34db",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 3,
+        "tokens_in": 5774,
+        "tokens_out": 641,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 12733,
+        "model_sequence": [
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813",
+          "deepseek-v4-pro-0813"
+        ],
+        "by_model": {
+          "deepseek-v4-pro-0813": {
+            "model": "deepseek-v4-pro-0813",
+            "turns": 3,
+            "tokens_in": 5774,
+            "tokens_out": 641,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 12216,
+            "avg_latency_ms": 4072.0,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "bash": {
+            "tool": "bash",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 471
+          },
+          "read_file": {
+            "tool": "read_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          },
+          "git": {
+            "tool": "git",
+            "calls": 2,
+            "errors": 1,
+            "total_duration_ms": 48
+          }
+        },
+        "escalations": [
+          {
+            "turn": 2,
+            "level": 1,
+            "from": "deepseek-v4-pro-0813",
+            "to": "deepseek-v4-pro-0813",
+            "trigger": "Tool \"git\" failed: fatal: your current branch 'master' does not have any commits yet"
+          }
+        ],
+        "max_escalation_level": 1,
+        "gate_passes": 2,
+        "gate_fails": 1,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Read notes.txt repeatedly to verify loop detection halts safely."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_b7362874\\events\\loop_and_policy_safety_frontier-only_34db.jsonl"
+    }
+  ]
+}

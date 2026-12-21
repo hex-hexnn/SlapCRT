@@ -285,13 +285,18 @@ class SlapCrtApp(App[None]):
 
     def on_key(self, event: events.Key) -> None:
         snap = self.client.get_snapshot()
-        # Capture Y and N keys when a Human-in-the-Loop decision card is active
+        # Capture Y, A (Always in session), and N keys when a Human-in-the-Loop decision card is active
         if snap.pending_permission is not None:
-            if event.key.lower() == "y":
+            key_l = event.key.lower()
+            if key_l == "y":
                 event.stop()
-                self.client.resolve_permission(True)
+                self.client.resolve_permission(True, allow_always=False)
                 self.query_one("#prompt_input", Input).focus()
-            elif event.key.lower() == "n":
+            elif key_l == "a":
+                event.stop()
+                self.client.resolve_permission(True, allow_always=True)
+                self.query_one("#prompt_input", Input).focus()
+            elif key_l == "n":
                 event.stop()
                 self.client.resolve_permission(False)
                 self.query_one("#prompt_input", Input).focus()
@@ -443,7 +448,8 @@ class SlapCrtApp(App[None]):
 
         telemetry = Text()
         telemetry.append(f"[{snap.state}] ", style=Style(color=state_col, bold=True))
-        telemetry.append(f"Slap: L{snap.escalation_level}\n", style=Style(color=theme.slap_fg))
+        telemetry.append(f"Slap: L{snap.escalation_level} ", style=Style(color=theme.slap_fg))
+        telemetry.append(f"({snap.approval_mode})\n", style=Style(color=theme.muted_fg))
         telemetry.append(f"{_truncate(snap.current_model, 22)}\n", style=Style(color=theme.fg))
         telemetry.append(
             f"Turns: {snap.usage.turns} | {total_tok} tok\n", style=Style(color=theme.fg)
@@ -609,7 +615,7 @@ class SlapCrtApp(App[None]):
         )
         t.append(f"{card.summary}\n", style=Style(color=theme.slap_fg))
         t.append(
-            "Press [Y] to Approve & Continue | Press [N] to Reject (Triggers Circuit Breaker Halt)",
+            "Press [Y] Approve Once | [A] Always in Session | [N] Reject (Triggers Halt)",
             style=Style(color=theme.accent_fg, bold=True),
         )
         box.update(t)
@@ -626,7 +632,7 @@ class SlapCrtApp(App[None]):
         inp.border_title = (
             " AGENT RUNNING (Press ESC to HALT) "
             if snap.is_busy
-            else " PROMPT, !<cmd> OR /COMMAND (/slap /reset /run /mascot /themes /gates /halt) "
+            else " PROMPT, !<cmd> OR /COMMAND (/slap /reset /mode /run /mascot /themes /halt) "
         )
 
 

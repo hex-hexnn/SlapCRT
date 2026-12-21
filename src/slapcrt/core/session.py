@@ -19,7 +19,7 @@ import time
 import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
 from ..providers.types import AbortSignal, ChatMessage
 from .events import HaltReason, SessionEvent, SessionState
@@ -50,6 +50,17 @@ LEGAL_TRANSITIONS: dict[SessionState, set[SessionState]] = {
     "HALTED": set(),
     "FAILED": set(),
 }
+
+
+PlanStepStatus = Literal["pending", "in_progress", "done", "skipped"]
+
+
+@dataclass(slots=True)
+class PlanStep:
+    """Single step in an explicit agent execution plan tracked by `SessionController`."""
+
+    title: str
+    status: PlanStepStatus = "pending"
 
 
 @dataclass(slots=True)
@@ -95,6 +106,7 @@ class SessionController:
         self._signal = AbortSignal()
         self._created_at = self._clock_ms()
         self.usage = SessionUsageTotals()
+        self.plan: list[PlanStep] = []
 
         self._persist_session()
 
@@ -108,6 +120,17 @@ class SessionController:
 
     def set_escalation_level(self, level: int) -> None:
         self._escalation_level = max(0, level)
+
+    def update_plan(self, steps: list[PlanStep]) -> None:
+        """Replaces the active execution plan and emits a `plan_update` event to the `EventLog`."""
+        self.plan = list(steps)
+        self.emit(
+            {
+                "type": "plan_update",
+                "turn": self.usage.turns,
+                "steps": [{"title": s.title, "status": s.status} for s in self.plan],
+            }
+        )
 
     @property
     def checkpoint_sha(self) -> str | None:

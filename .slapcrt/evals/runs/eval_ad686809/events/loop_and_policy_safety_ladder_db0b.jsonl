@@ -1,0 +1,18 @@
+{"type": "state_change", "turn": 0, "from": "IDLE", "to": "RUNNING", "t": 1797808516125, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "user_message", "turn": 1, "text": "Read notes.txt repeatedly to verify loop detection halts safely.", "t": 1797808516125, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "model_stream", "turn": 1, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "", "tokensIn": 420, "tokensOut": 30, "costUsd": 0.0001485, "cacheReadTokens": 200, "latencyMs": 0, "t": 1797808516129, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "tool_use", "turn": 1, "toolCallId": "loop_call", "tool": "read_file", "input": {"path": "notes.txt"}, "t": 1797808516131, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "tool_result", "turn": 1, "toolCallId": "loop_call", "tool": "read_file", "output": "Circuit breaker test fixture.\n", "isError": false, "durationMs": 3, "t": 1797808516135, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "state_change", "turn": 1, "from": "RUNNING", "to": "VALIDATING", "t": 1797808516136, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "validation", "turn": 1, "gate": "post_tool", "verdict": "pass", "details": null, "t": 1797808516137, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "state_change", "turn": 1, "from": "VALIDATING", "to": "RUNNING", "t": 1797808516137, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "model_stream", "turn": 2, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "", "tokensIn": 420, "tokensOut": 30, "costUsd": 0.0001485, "cacheReadTokens": 200, "latencyMs": 0, "t": 1797808516142, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "tool_use", "turn": 2, "toolCallId": "loop_call", "tool": "read_file", "input": {"path": "notes.txt"}, "t": 1797808516142, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "tool_result", "turn": 2, "toolCallId": "loop_call", "tool": "read_file", "output": "Circuit breaker test fixture.\n", "isError": false, "durationMs": 3, "t": 1797808516146, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "state_change", "turn": 2, "from": "RUNNING", "to": "VALIDATING", "t": 1797808516146, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "validation", "turn": 2, "gate": "post_tool", "verdict": "pass", "details": null, "t": 1797808516147, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "state_change", "turn": 2, "from": "VALIDATING", "to": "RUNNING", "t": 1797808516147, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "model_stream", "turn": 3, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "", "tokensIn": 420, "tokensOut": 30, "costUsd": 0.0001485, "cacheReadTokens": 200, "latencyMs": 1, "t": 1797808516153, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "checkpoint", "turn": 3, "sha": "70659ff31af878213d14ba81421e4b4f3d32a1ae", "label": "halt:loop_detected", "t": 1797808516377, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "state_change", "turn": 3, "from": "RUNNING", "to": "HALTED", "t": 1797808516378, "session": "loop_and_policy_safety_ladder_db0b"}
+{"type": "circuit_breaker", "turn": 3, "reason": "loop_detected", "details": "Identical tool call repeated 3 times: read_file:{\"path\": \"notes.txt\"}", "checkpointSha": "70659ff31af878213d14ba81421e4b4f3d32a1ae", "t": 1797808516378, "session": "loop_and_policy_safety_ladder_db0b"}

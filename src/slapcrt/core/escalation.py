@@ -131,6 +131,28 @@ class EscalationEngine:
             ),
         )
 
+    def on_partial_progress(
+        self, turn: int, current_model: str, trigger: str
+    ) -> EscalationDecision:
+        """Called when a test gate still fails but shows measurable progress (e.g. 4/10 -> 9/10).
+
+        Resets consecutive-failure streak and holds the current model tier instead of escalating
+        prematurely to L3 frontier, returning compact delta feedback.
+        """
+        _ = turn
+        self._consecutive_failures = 0
+        return EscalationDecision(
+            action="retry",
+            next_level=self._level,
+            from_model=current_model,
+            to_model=current_model,
+            trigger=trigger,
+            feedback_message=(
+                f"[PARTIAL PROGRESS at L{self._level}] You fixed some tests — keep going and "
+                f"resolve the remaining failure(s):\n{trigger}"
+            ),
+        )
+
     def on_success(self) -> None:
         """Called after a green `ValidationGate` — resets the ladder back to the cheap model (L0)."""
         self._level = 0

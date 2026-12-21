@@ -63,6 +63,39 @@ async def handle_slash_command(raw_input: str, client: HarnessClient) -> bool:
         await client.run_shell_command(arg_str or None)
         return True
 
+    if cmd == "/mode":
+        aliases = {"review": "guarded", "manual": "guarded", "turbo": "overdrive", "yolo": "overdrive"}
+        if not arg_str:
+            cur = client.get_snapshot().approval_mode
+            client.add_system_message(
+                f"Approval Mode (current: {cur})",
+                "\n".join(
+                    [
+                        "- guarded   : Ask [Y/A/N] before file edits, shell commands, background processes, and git mutations",
+                        "- auto      : Auto-allow workspace edits & tests; ask before background processes, git commit, and risky/network commands",
+                        "- overdrive : Auto-allow all workspace actions (critical_deny guardrails remain active!)",
+                    ]
+                ),
+            )
+            return True
+        target_mode = aliases.get(arg_str.lower(), arg_str.lower())
+        if target_mode in ("guarded", "auto", "overdrive"):
+            if client.set_approval_mode(target_mode):  # type: ignore[arg-type]
+                client.add_system_message(
+                    "Approval Mode Updated", f'Switched approval mode to "{target_mode}".'
+                )
+            else:
+                client.add_system_message(
+                    "Policy Unavailable", "No PolicyEngine attached to this session.", is_error=True
+                )
+        else:
+            client.add_system_message(
+                "Unknown Mode",
+                f'Mode "{arg_str}" not found. Available: guarded, auto, overdrive',
+                is_error=True,
+            )
+        return True
+
     if cmd in ("/halt", "/stop"):
         await client.trigger_halt(arg_str or "Manual /halt invoked")
         return True
@@ -273,6 +306,7 @@ async def handle_slash_command(raw_input: str, client: HarnessClient) -> bool:
                 [
                     "/slap [0|1|2|3|reset]     - Escalate model/rigor or return to L0 cheap model",
                     "/reset                    - Immediately drop back to L0 (base/cheap model)",
+                    "/mode [guarded|auto|overdrive] - Switch action approval mode",
                     "/run [cmd]  or  !<cmd>    - Run a command or the last created file directly",
                     "/halt                     - Emergency circuit breaker + git checkpoint",
                     "/connect [...]            - Configure & save BYOK API key (never logged)",

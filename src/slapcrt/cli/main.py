@@ -83,6 +83,12 @@ def _build_parser() -> argparse.ArgumentParser:
         type=str,
         help="TUI mascot: crt | octo",
     )
+    parser.add_argument(
+        "--mode",
+        choices=["guarded", "auto", "overdrive", "review", "turbo"],
+        default="auto",
+        help="Action approval mode: guarded (review) | auto | overdrive (turbo)",
+    )
     return parser
 
 
@@ -309,12 +315,16 @@ async def run_cli(argv: list[str] | None = None) -> int:
         finally:
             runtime.close()
 
+    mode_aliases = {"review": "guarded", "turbo": "overdrive"}
+    resolved_mode = mode_aliases.get(args.mode, args.mode)
+
     try:
         runtime = create_slapcrt_runtime(
             cwd=cwd,
             mock_mode=args.mock,
             theme_id=args.theme,
             mascot_id=args.mascot,
+            approval_mode=resolved_mode,  # type: ignore[arg-type]
             max_cost_usd=args.budget,
             completion_test_command=args.test_cmd,
             require_json_output=args.json,

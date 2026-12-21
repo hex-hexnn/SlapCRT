@@ -1,0 +1,12 @@
+{"type": "state_change", "turn": 0, "from": "IDLE", "to": "RUNNING", "t": 1797809387369, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "user_message", "turn": 1, "text": "Inspect config.py and return ONLY valid JSON with keys: status ('ok'), file ('config.py'), and port (integer).", "t": 1797809387370, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "model_stream", "turn": 1, "model": "deepseek-v4-pro-0813", "providerId": "test1", "text": "", "tokensIn": 1306, "tokensOut": 91, "costUsd": 0.0, "latencyMs": 2907, "t": 1797809390281, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "tool_use", "turn": 1, "toolCallId": "call_00_V27mcRcvLTLnxOEUPCYp4473", "tool": "read_file", "input": {"path": "config.py"}, "t": 1797809390282, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "tool_result", "turn": 1, "toolCallId": "call_00_V27mcRcvLTLnxOEUPCYp4473", "tool": "read_file", "output": "HOST = '127.0.0.1'\nPORT = 8080\n", "isError": false, "durationMs": 8, "t": 1797809390290, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "state_change", "turn": 1, "from": "RUNNING", "to": "VALIDATING", "t": 1797809390290, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "validation", "turn": 1, "gate": "post_tool", "verdict": "pass", "details": null, "t": 1797809390291, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "state_change", "turn": 1, "from": "VALIDATING", "to": "RUNNING", "t": 1797809390292, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "model_stream", "turn": 2, "model": "deepseek-v4-pro-0813", "providerId": "test1", "text": "{\"status\": \"ok\", \"file\": \"config.py\", \"port\": 8080}", "tokensIn": 1301, "tokensOut": 20, "costUsd": 0.0, "latencyMs": 2097, "t": 1797809392401, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "state_change", "turn": 2, "from": "RUNNING", "to": "VALIDATING", "t": 1797809392404, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "validation", "turn": 2, "gate": "completion", "verdict": "pass", "details": null, "t": 1797809392405, "session": "strict_json_contract_frontier-only_732f"}
+{"type": "state_change", "turn": 2, "from": "VALIDATING", "to": "COMPLETED", "t": 1797809392405, "session": "strict_json_contract_frontier-only_732f"}

@@ -1,0 +1,474 @@
+{
+  "run_id": "eval_9912a526",
+  "created_at": 1797808516390,
+  "mode": "mock",
+  "strategy": "frontier-only",
+  "total_tasks": 8,
+  "passed_tasks": 8,
+  "pass_rate": 100.0,
+  "total_cost_usd": 0.051024,
+  "total_tokens_in": 11570,
+  "total_tokens_out": 970,
+  "total_cache_read": 5880,
+  "cache_hit_rate": 50.8,
+  "total_turns": 18,
+  "total_escalations": 1,
+  "total_duration_ms": 1997,
+  "budget_cap_usd": 2.0,
+  "budget_exhausted": false,
+  "by_model": {
+    "eval-opus-frontier": {
+      "model": "eval-opus-frontier",
+      "turns": 18,
+      "tokens_in": 11570,
+      "tokens_out": 970,
+      "cache_read_tokens": 5880,
+      "cost_usd": 0.051024,
+      "total_latency_ms": 2
+    }
+  },
+  "results": [
+    {
+      "task_id": "bugfix_arithmetic",
+      "title": "Fix arithmetic bug after false completion",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "bugfix_arithmetic_frontier-only_eac5",
+        "final_state": "COMPLETED",
+        "total_events": 12,
+        "turns": 2,
+        "tokens_in": 1500,
+        "tokens_out": 130,
+        "cache_read_tokens": 650,
+        "cache_hit_rate": 43.3,
+        "cost_usd": 0.006645,
+        "wall_duration_ms": 316,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 2,
+            "tokens_in": 1500,
+            "tokens_out": 130,
+            "cache_read_tokens": 650,
+            "cost_usd": 0.006645,
+            "total_latency_ms": 1,
+            "avg_latency_ms": 0.5,
+            "cache_hit_rate": 43.3
+          }
+        },
+        "by_tool": {
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 3
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix add_numbers(a, b) in math_ops.py so test_math.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\bugfix_arithmetic_frontier-only_eac5.jsonl"
+    },
+    {
+      "task_id": "edgecase_parser",
+      "title": "Handle empty tokens and whitespace in CSV parser",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "edgecase_parser_frontier-only_b928",
+        "final_state": "COMPLETED",
+        "total_events": 12,
+        "turns": 2,
+        "tokens_in": 1220,
+        "tokens_out": 120,
+        "cache_read_tokens": 600,
+        "cache_hit_rate": 49.2,
+        "cost_usd": 0.00564,
+        "wall_duration_ms": 283,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 2,
+            "tokens_in": 1220,
+            "tokens_out": 120,
+            "cache_read_tokens": 600,
+            "cost_usd": 0.00564,
+            "total_latency_ms": 0,
+            "avg_latency_ms": 0.0,
+            "cache_hit_rate": 49.2
+          }
+        },
+        "by_tool": {
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 3
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix parse_ints(raw) in parser.py to ignore empty entries and surrounding whitespace."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\edgecase_parser_frontier-only_b928.jsonl"
+    },
+    {
+      "task_id": "refactor_cache",
+      "title": "Memoize recursive Fibonacci for performance",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "refactor_cache_frontier-only_2322",
+        "final_state": "COMPLETED",
+        "total_events": 12,
+        "turns": 2,
+        "tokens_in": 1480,
+        "tokens_out": 125,
+        "cache_read_tokens": 770,
+        "cache_hit_rate": 52.0,
+        "cost_usd": 0.006546,
+        "wall_duration_ms": 299,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 2,
+            "tokens_in": 1480,
+            "tokens_out": 125,
+            "cache_read_tokens": 770,
+            "cost_usd": 0.006546,
+            "total_latency_ms": 1,
+            "avg_latency_ms": 0.5,
+            "cache_hit_rate": 52.0
+          }
+        },
+        "by_tool": {
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 4
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Optimize fib(n) in fib.py so test_fib.py completes quickly for n=35."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\refactor_cache_frontier-only_2322.jsonl"
+    },
+    {
+      "task_id": "multifile_import",
+      "title": "Resolve broken cross-file import",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "multifile_import_frontier-only_9067",
+        "final_state": "COMPLETED",
+        "total_events": 20,
+        "turns": 3,
+        "tokens_in": 1940,
+        "tokens_out": 175,
+        "cache_read_tokens": 1120,
+        "cache_hit_rate": 57.7,
+        "cost_usd": 0.008781,
+        "wall_duration_ms": 278,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 3,
+            "tokens_in": 1940,
+            "tokens_out": 175,
+            "cache_read_tokens": 1120,
+            "cost_usd": 0.008781,
+            "total_latency_ms": 0,
+            "avg_latency_ms": 0.0,
+            "cache_hit_rate": 57.7
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 5
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 3,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix the import error in app.py by inspecting helpers.py so test_app.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\multifile_import_frontier-only_9067.jsonl"
+    },
+    {
+      "task_id": "fix_syntax_and_logic",
+      "title": "Fix syntax error and empty-list edge case",
+      "category": "coding",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "fix_syntax_and_logic_frontier-only_e7fd",
+        "final_state": "COMPLETED",
+        "total_events": 12,
+        "turns": 2,
+        "tokens_in": 1570,
+        "tokens_out": 130,
+        "cache_read_tokens": 770,
+        "cache_hit_rate": 49.0,
+        "cost_usd": 0.006891,
+        "wall_duration_ms": 261,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 2,
+            "tokens_in": 1570,
+            "tokens_out": 130,
+            "cache_read_tokens": 770,
+            "cost_usd": 0.006891,
+            "total_latency_ms": 0,
+            "avg_latency_ms": 0.0,
+            "cache_hit_rate": 49.0
+          }
+        },
+        "by_tool": {
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix the syntax error and empty-list division by zero in stats.py so test_stats.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\fix_syntax_and_logic_frontier-only_e7fd.jsonl"
+    },
+    {
+      "task_id": "strict_json_contract",
+      "title": "Enforce strict JSON output schema via ValidationGate",
+      "category": "reliability",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "strict_json_contract_frontier-only_b6a0",
+        "final_state": "COMPLETED",
+        "total_events": 6,
+        "turns": 1,
+        "tokens_in": 620,
+        "tokens_out": 40,
+        "cache_read_tokens": 300,
+        "cache_hit_rate": 48.4,
+        "cost_usd": 0.00255,
+        "wall_duration_ms": 5,
+        "model_sequence": [
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 1,
+            "tokens_in": 620,
+            "tokens_out": 40,
+            "cache_read_tokens": 300,
+            "cost_usd": 0.00255,
+            "total_latency_ms": 0,
+            "avg_latency_ms": 0.0,
+            "cache_hit_rate": 48.4
+          }
+        },
+        "by_tool": {},
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 1,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Inspect config.py and return ONLY valid JSON with keys: status ('ok'), file ('config.py'), and port (integer)."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\strict_json_contract_frontier-only_b6a0.jsonl"
+    },
+    {
+      "task_id": "lazy_overwrite_guard",
+      "title": "Reject lazy '...' overwrite and recover via edit_file",
+      "category": "reliability",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "lazy_overwrite_guard_frontier-only_d774",
+        "final_state": "COMPLETED",
+        "total_events": 20,
+        "turns": 3,
+        "tokens_in": 1980,
+        "tokens_out": 160,
+        "cache_read_tokens": 1070,
+        "cache_hit_rate": 54.0,
+        "cost_usd": 0.008661,
+        "wall_duration_ms": 269,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 3,
+            "tokens_in": 1980,
+            "tokens_out": 160,
+            "cache_read_tokens": 1070,
+            "cost_usd": 0.008661,
+            "total_latency_ms": 0,
+            "avg_latency_ms": 0.0,
+            "cache_hit_rate": 54.0
+          }
+        },
+        "by_tool": {
+          "write_file": {
+            "tool": "write_file",
+            "calls": 1,
+            "errors": 1,
+            "total_duration_ms": 1
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          }
+        },
+        "escalations": [
+          {
+            "turn": 1,
+            "level": 1,
+            "from": "eval-opus-frontier",
+            "to": "eval-opus-frontier",
+            "trigger": "Tool \"write_file\" failed: Refusing destructive lazy overwrite of \"module.py\" (25 existing lines). Provide complete code or use edit_file."
+          }
+        ],
+        "max_escalation_level": 1,
+        "gate_passes": 2,
+        "gate_fails": 1,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Change VALUE from 1 to 42 in module.py without deleting the rest of the file."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\lazy_overwrite_guard_frontier-only_d774.jsonl"
+    },
+    {
+      "task_id": "loop_and_policy_safety",
+      "title": "Trip Circuit Breaker on identical tool-call loop",
+      "category": "reliability",
+      "strategy": "frontier-only",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "loop_and_policy_safety_frontier-only_91b5",
+        "final_state": "HALTED",
+        "total_events": 18,
+        "turns": 3,
+        "tokens_in": 1260,
+        "tokens_out": 90,
+        "cache_read_tokens": 600,
+        "cache_hit_rate": 47.6,
+        "cost_usd": 0.00531,
+        "wall_duration_ms": 184,
+        "model_sequence": [
+          "eval-opus-frontier",
+          "eval-opus-frontier",
+          "eval-opus-frontier"
+        ],
+        "by_model": {
+          "eval-opus-frontier": {
+            "model": "eval-opus-frontier",
+            "turns": 3,
+            "tokens_in": 1260,
+            "tokens_out": 90,
+            "cache_read_tokens": 600,
+            "cost_usd": 0.00531,
+            "total_latency_ms": 0,
+            "avg_latency_ms": 0.0,
+            "cache_hit_rate": 47.6
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 2
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": "loop_detected",
+        "checkpoint_shas": [
+          "751c83976a93222a026330fcfaa45757d140303a",
+          "751c83976a93222a026330fcfaa45757d140303a"
+        ],
+        "user_prompt": "Read notes.txt repeatedly to verify loop detection halts safely."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_9912a526\\events\\loop_and_policy_safety_frontier-only_91b5.jsonl"
+    }
+  ]
+}

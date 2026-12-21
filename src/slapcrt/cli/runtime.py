@@ -37,6 +37,7 @@ from ..core import (
     SqliteSessionRepository,
     ValidationGate,
     create_memory_tools,
+    create_plan_tool,
 )
 from ..providers import (
     AnthropicProvider,
@@ -54,9 +55,12 @@ from ..providers import (
     save_provider_config,
 )
 from ..toolkit import (
+    ApprovalMode,
+    BackgroundProcessManager,
     PolicyEngine,
     SkillLoader,
     ToolExecutor,
+    create_background_tools,
     create_builtin_tools,
     create_load_skill_tool,
 )
@@ -74,8 +78,11 @@ class SlapCrtRuntime:
     router: ModelRouter
     validation_gate: ValidationGate
     client: HarnessClient
+    bg_manager: BackgroundProcessManager | None = None
 
     def close(self) -> None:
+        if self.bg_manager is not None:
+            self.bg_manager.kill_all_sync()
         self.repository.close()
 
 
@@ -84,6 +91,7 @@ def create_slapcrt_runtime(
     mock_mode: bool = False,
     theme_id: str | None = None,
     mascot_id: str | None = None,
+    approval_mode: ApprovalMode = "auto",
     max_cost_usd: float = 5.0,
     daily_cap_usd: float = 25.0,
     max_turns: int = 25,
@@ -114,7 +122,8 @@ def create_slapcrt_runtime(
 
     escalation = EscalationEngine(ladder_policy)
     router = ModelRouter(registry, escalation)
-    policy = PolicyEngine()
+    policy = PolicyEngine(approval_mode=approval_mode)
+    bg_manager = BackgroundProcessManager()
 
     validation_gate = ValidationGate(
         GateRulesConfig(
@@ -149,7 +158,9 @@ def create_slapcrt_runtime(
         cwd=cwd,
         tools=[
             *create_builtin_tools(test_command=completion_test_command or "pytest"),
+            *create_background_tools(bg_manager),
             *create_memory_tools(memory_store),
+            create_plan_tool(session),
             create_load_skill_tool(skill_loader),
         ],
         policy=policy,
@@ -273,6 +284,7 @@ def create_slapcrt_runtime(
         budget_limits=budget_limits,
         run_task=_run_task,
         on_connect_provider=_on_connect,
+        policy=policy,
         initial_theme_id=theme_id,
         initial_mascot_id=mascot_id,
     )
@@ -288,6 +300,7 @@ def create_slapcrt_runtime(
         router=router,
         validation_gate=validation_gate,
         client=client,
+        bg_manager=bg_manager,
     )
 
 

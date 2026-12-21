@@ -331,7 +331,7 @@ class EvalRunner:
 
             escalation = EscalationEngine(policy_cfg)
             router = ModelRouter(registry, escalation)
-            policy_engine = PolicyEngine()
+            policy_engine = PolicyEngine(approval_mode="overdrive")
             gate = ValidationGate(
                 GateRulesConfig(
                     cwd=str(work_dir),

@@ -1,0 +1,6 @@
+{"type": "state_change", "turn": 0, "from": "IDLE", "to": "RUNNING", "t": 1797808634744, "session": "strict_json_contract_frontier-only_cc8a"}
+{"type": "user_message", "turn": 1, "text": "Inspect config.py and return ONLY valid JSON with keys: status ('ok'), file ('config.py'), and port (integer).", "t": 1797808634745, "session": "strict_json_contract_frontier-only_cc8a"}
+{"type": "model_stream", "turn": 1, "model": "eval-opus-frontier", "providerId": "eval-frontier", "text": "{\"status\": \"ok\", \"file\": \"config.py\", \"port\": 8080}", "tokensIn": 620, "tokensOut": 40, "costUsd": 0.00255, "cacheReadTokens": 300, "latencyMs": 0, "t": 1797808634748, "session": "strict_json_contract_frontier-only_cc8a"}
+{"type": "state_change", "turn": 1, "from": "RUNNING", "to": "VALIDATING", "t": 1797808634749, "session": "strict_json_contract_frontier-only_cc8a"}
+{"type": "validation", "turn": 1, "gate": "completion", "verdict": "pass", "details": null, "t": 1797808634749, "session": "strict_json_contract_frontier-only_cc8a"}
+{"type": "state_change", "turn": 1, "from": "VALIDATING", "to": "COMPLETED", "t": 1797808634749, "session": "strict_json_contract_frontier-only_cc8a"}

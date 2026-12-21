@@ -25,6 +25,7 @@ from ..core.loop import AgentRunOutcome
 from ..core.router import ModelRouter
 from ..core.session import SessionController, SessionUsageTotals
 from ..core.validation import ValidationGate
+from ..toolkit.policy import ApprovalMode, PolicyEngine
 from ..toolkit.sandbox import SandboxRunner
 from .mascots import DEFAULT_MASCOT_ID, MASCOTS, MascotDefinition, get_mascot
 from .skins import DEFAULT_THEME_ID, SLAP_THEMES, SlapTheme, get_theme
@@ -100,6 +101,7 @@ class HarnessUiSnapshot:
     pending_permission: PendingPermissionCard | None
     last_slap_banner: SlapBannerInfo | None
     is_busy: bool
+    approval_mode: ApprovalMode = "auto"
 
 
 class HarnessClient:
@@ -116,6 +118,7 @@ class HarnessClient:
         on_connect_provider: (
             Callable[[ConnectProviderInput], Awaitable[ConnectProviderResult]] | None
         ) = None,
+        policy: PolicyEngine | None = None,
         initial_theme_id: str | None = None,
         initial_mascot_id: str | None = None,
     ) -> None:
@@ -126,6 +129,7 @@ class HarnessClient:
         self._budget_limits = budget_limits
         self._run_task = run_task
         self._on_connect_provider = on_connect_provider
+        self._policy = policy
 
         self._theme = get_theme(initial_theme_id or DEFAULT_THEME_ID)
         self._mascot = get_mascot(initial_mascot_id or DEFAULT_MASCOT_ID)
@@ -168,7 +172,15 @@ class HarnessClient:
             pending_permission=self._pending_permission,
             last_slap_banner=self._last_slap_banner,
             is_busy=self._is_busy,
+            approval_mode=self._policy.approval_mode if self._policy else "auto",
         )
+
+    def set_approval_mode(self, mode: ApprovalMode) -> bool:
+        if self._policy is None:
+            return False
+        self._policy.set_approval_mode(mode)
+        self._notify()
+        return True
 
     def add_system_message(self, title: str, body: str, is_error: bool = False) -> None:
         self._push_entry("system", title, body, is_error)
@@ -203,13 +215,17 @@ class HarnessClient:
         self._notify()
         return await fut
 
-    def resolve_permission(self, approved: bool) -> None:
+    def resolve_permission(self, approved: bool, allow_always: bool = False) -> None:
         if self._pending_permission is None or self._permission_future is None:
             return
         req_id = self._pending_permission.request_id
+        tool_name = self._pending_permission.tool_name
         fut = self._permission_future
         self._pending_permission = None
         self._permission_future = None
+
+        if approved and allow_always and self._policy is not None:
+            self._policy.allow_tool_for_session(tool_name)
 
         self._session.emit(
             {
@@ -217,6 +233,7 @@ class HarnessClient:
                 "turn": self._session.usage.turns,
                 "requestId": req_id,
                 "approved": approved,
+                "allowAlways": allow_always,
             }
         )
 
@@ -467,6 +484,18 @@ class HarnessClient:
                 "escalation",
                 f"{self._theme.slap_verb} → LEVEL {lvl} ({from_m} → {to_m})",
                 trig,
+            )
+        elif etype == "plan_update":
+            raw_steps = evt.get("steps") or []
+            done_n = sum(1 for s in raw_steps if s.get("status") in ("done", "skipped"))
+            lines = [
+                f"  [{str(s.get('status', 'pending')).upper():11s}] {s.get('title', '')}"
+                for s in raw_steps
+            ]
+            self._push_entry(
+                "system",
+                f"PLAN ({done_n}/{len(raw_steps)} done)",
+                "\n".join(lines) or "(empty plan)",
             )
         elif etype == "circuit_breaker":
             sha = evt.get("checkpointSha")

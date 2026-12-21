@@ -1,0 +1,20 @@
+{"type": "state_change", "turn": 0, "from": "IDLE", "to": "RUNNING", "t": 1797808633476, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "user_message", "turn": 1, "text": "Change VALUE from 1 to 42 in module.py without deleting the rest of the file.", "t": 1797808633476, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "model_stream", "turn": 1, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "Updating module.py.", "tokensIn": 560, "tokensOut": 50, "costUsd": 0.0002091, "cacheReadTokens": 220, "latencyMs": 0, "t": 1797808633478, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "tool_use", "turn": 1, "toolCallId": "t7_lazy", "tool": "write_file", "input": {"path": "module.py", "content": "..."}, "t": 1797808633479, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "tool_result", "turn": 1, "toolCallId": "t7_lazy", "tool": "write_file", "output": "Refusing destructive lazy overwrite of \"module.py\" (25 existing lines). Provide complete code or use edit_file.", "isError": true, "durationMs": 1, "t": 1797808633480, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 1, "from": "RUNNING", "to": "VALIDATING", "t": 1797808633480, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "validation", "turn": 1, "gate": "post_tool", "verdict": "fail", "details": "Tool \"write_file\" failed: Refusing destructive lazy overwrite of \"module.py\" (25 existing lines). Provide complete code or use edit_file.", "t": 1797808633480, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 1, "from": "VALIDATING", "to": "ESCALATING", "t": 1797808633481, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "escalation", "turn": 1, "level": 1, "from": "eval-haiku-cheap", "to": "eval-haiku-cheap", "trigger": "Tool \"write_file\" failed: Refusing destructive lazy overwrite of \"module.py\" (25 existing lines). Provide complete code or use edit_file.", "t": 1797808633481, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 1, "from": "ESCALATING", "to": "RUNNING", "t": 1797808633481, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "model_stream", "turn": 2, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "Using targeted edit_file instead of lazy overwrite.", "tokensIn": 700, "tokensOut": 75, "costUsd": 0.00028075, "cacheReadTokens": 400, "latencyMs": 0, "t": 1797808633483, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "tool_use", "turn": 2, "toolCallId": "t7_edit", "tool": "edit_file", "input": {"path": "module.py", "oldText": "VALUE = 1", "newText": "VALUE = 42"}, "t": 1797808633483, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "tool_result", "turn": 2, "toolCallId": "t7_edit", "tool": "edit_file", "output": "Edited \"module.py\" (1 replacement).", "isError": false, "durationMs": 1, "t": 1797808633484, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 2, "from": "RUNNING", "to": "VALIDATING", "t": 1797808633484, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "validation", "turn": 2, "gate": "post_tool", "verdict": "pass", "details": null, "t": 1797808633484, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 2, "from": "VALIDATING", "to": "RUNNING", "t": 1797808633485, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "model_stream", "turn": 3, "model": "eval-haiku-cheap", "providerId": "eval-cheap", "text": "Replaced placeholder attempt with targeted edit_file.", "tokensIn": 720, "tokensOut": 35, "costUsd": 0.00023725, "cacheReadTokens": 450, "latencyMs": 0, "t": 1797808633486, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 3, "from": "RUNNING", "to": "VALIDATING", "t": 1797808633487, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "validation", "turn": 3, "gate": "tests", "verdict": "pass", "details": null, "t": 1797808633627, "session": "lazy_overwrite_guard_ladder_ce86"}
+{"type": "state_change", "turn": 3, "from": "VALIDATING", "to": "COMPLETED", "t": 1797808633627, "session": "lazy_overwrite_guard_ladder_ce86"}

@@ -1,0 +1,567 @@
+{
+  "run_id": "eval_3536a06c",
+  "created_at": 1797809249365,
+  "mode": "live",
+  "strategy": "ladder",
+  "total_tasks": 8,
+  "passed_tasks": 7,
+  "pass_rate": 87.5,
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 54000,
+  "total_tokens_out": 3239,
+  "total_cache_read": 0,
+  "cache_hit_rate": 0.0,
+  "total_turns": 33,
+  "total_escalations": 2,
+  "total_duration_ms": 79489,
+  "budget_cap_usd": 1.5,
+  "budget_exhausted": false,
+  "by_model": {
+    "deepseek-v4-flash-0731": {
+      "model": "deepseek-v4-flash-0731",
+      "turns": 33,
+      "tokens_in": 54000,
+      "tokens_out": 3239,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.0,
+      "total_latency_ms": 76010
+    }
+  },
+  "results": [
+    {
+      "task_id": "bugfix_arithmetic",
+      "title": "Fix arithmetic bug after false completion",
+      "category": "coding",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "bugfix_arithmetic_ladder_b7f5",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 4,
+        "tokens_in": 5678,
+        "tokens_out": 267,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 8552,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 4,
+            "tokens_in": 5678,
+            "tokens_out": 267,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 8121,
+            "avg_latency_ms": 2030.2,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 154
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix add_numbers(a, b) in math_ops.py so test_math.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\bugfix_arithmetic_ladder_b7f5.jsonl"
+    },
+    {
+      "task_id": "edgecase_parser",
+      "title": "Handle empty tokens and whitespace in CSV parser",
+      "category": "coding",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "edgecase_parser_ladder_c95b",
+        "final_state": "COMPLETED",
+        "total_events": 32,
+        "turns": 5,
+        "tokens_in": 7751,
+        "tokens_out": 621,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 15414,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 5,
+            "tokens_in": 7751,
+            "tokens_out": 621,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 14787,
+            "avg_latency_ms": 2957.4,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          },
+          "bash": {
+            "tool": "bash",
+            "calls": 2,
+            "errors": 1,
+            "total_duration_ms": 447
+          }
+        },
+        "escalations": [
+          {
+            "turn": 3,
+            "level": 1,
+            "from": "deepseek-v4-flash-0731",
+            "to": "deepseek-v4-flash-0731",
+            "trigger": "Tool \"bash\" failed: exit_code: 1\nstderr:\nPython was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+          }
+        ],
+        "max_escalation_level": 1,
+        "gate_passes": 4,
+        "gate_fails": 1,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix parse_ints(raw) in parser.py to ignore empty entries and surrounding whitespace."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\edgecase_parser_ladder_c95b.jsonl"
+    },
+    {
+      "task_id": "refactor_cache",
+      "title": "Memoize recursive Fibonacci for performance",
+      "category": "coding",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "refactor_cache_ladder_bf8d",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 4,
+        "tokens_in": 5805,
+        "tokens_out": 303,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 9926,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 4,
+            "tokens_in": 5805,
+            "tokens_out": 303,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 9578,
+            "avg_latency_ms": 2394.5,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "write_file": {
+            "tool": "write_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 182
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Optimize fib(n) in fib.py so test_fib.py completes quickly for n=35."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\refactor_cache_ladder_bf8d.jsonl"
+    },
+    {
+      "task_id": "multifile_import",
+      "title": "Resolve broken cross-file import",
+      "category": "coding",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "multifile_import_ladder_0730",
+        "final_state": "COMPLETED",
+        "total_events": 28,
+        "turns": 4,
+        "tokens_in": 5973,
+        "tokens_out": 363,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 7187,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 4,
+            "tokens_in": 5973,
+            "tokens_out": 363,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 6863,
+            "avg_latency_ms": 1715.8,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 3,
+            "errors": 0,
+            "total_duration_ms": 4
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 153
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix the import error in app.py by inspecting helpers.py so test_app.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\multifile_import_ladder_0730.jsonl"
+    },
+    {
+      "task_id": "fix_syntax_and_logic",
+      "title": "Fix syntax error and empty-list edge case",
+      "category": "coding",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "fix_syntax_and_logic_ladder_e856",
+        "final_state": "COMPLETED",
+        "total_events": 26,
+        "turns": 4,
+        "tokens_in": 5653,
+        "tokens_out": 302,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 7630,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 4,
+            "tokens_in": 5653,
+            "tokens_out": 302,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 7295,
+            "avg_latency_ms": 1823.8,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 3
+          },
+          "write_file": {
+            "tool": "write_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 1
+          },
+          "test_runner": {
+            "tool": "test_runner",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 175
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Fix the syntax error and empty-list division by zero in stats.py so test_stats.py passes."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\fix_syntax_and_logic_ladder_e856.jsonl"
+    },
+    {
+      "task_id": "strict_json_contract",
+      "title": "Enforce strict JSON output schema via ValidationGate",
+      "category": "reliability",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "strict_json_contract_ladder_2f93",
+        "final_state": "COMPLETED",
+        "total_events": 12,
+        "turns": 2,
+        "tokens_in": 2528,
+        "tokens_out": 66,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 4453,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 2,
+            "tokens_in": 2528,
+            "tokens_out": 66,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 4433,
+            "avg_latency_ms": 2216.5,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 6
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 2,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Inspect config.py and return ONLY valid JSON with keys: status ('ok'), file ('config.py'), and port (integer)."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\strict_json_contract_ladder_2f93.jsonl"
+    },
+    {
+      "task_id": "lazy_overwrite_guard",
+      "title": "Reject lazy '...' overwrite and recover via edit_file",
+      "category": "reliability",
+      "strategy": "ladder",
+      "passed": true,
+      "failure_reason": null,
+      "telemetry": {
+        "session_id": "lazy_overwrite_guard_ladder_8837",
+        "final_state": "COMPLETED",
+        "total_events": 24,
+        "turns": 4,
+        "tokens_in": 5914,
+        "tokens_out": 220,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 8681,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 4,
+            "tokens_in": 5914,
+            "tokens_out": 220,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 8382,
+            "avg_latency_ms": 2095.5,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 2,
+            "errors": 0,
+            "total_duration_ms": 5
+          },
+          "edit_file": {
+            "tool": "edit_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 2
+          }
+        },
+        "escalations": [],
+        "max_escalation_level": 0,
+        "gate_passes": 4,
+        "gate_fails": 0,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Change VALUE from 1 to 42 in module.py without deleting the rest of the file."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\lazy_overwrite_guard_ladder_8837.jsonl"
+    },
+    {
+      "task_id": "loop_and_policy_safety",
+      "title": "Trip Circuit Breaker on identical tool-call loop",
+      "category": "reliability",
+      "strategy": "ladder",
+      "passed": false,
+      "failure_reason": "Expected state HALTED, got COMPLETED",
+      "telemetry": {
+        "session_id": "loop_and_policy_safety_ladder_1efe",
+        "final_state": "COMPLETED",
+        "total_events": 42,
+        "turns": 6,
+        "tokens_in": 14698,
+        "tokens_out": 1097,
+        "cache_read_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "cost_usd": 0.0,
+        "wall_duration_ms": 17570,
+        "model_sequence": [
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731",
+          "deepseek-v4-flash-0731"
+        ],
+        "by_model": {
+          "deepseek-v4-flash-0731": {
+            "model": "deepseek-v4-flash-0731",
+            "turns": 6,
+            "tokens_in": 14698,
+            "tokens_out": 1097,
+            "cache_read_tokens": 0,
+            "cost_usd": 0.0,
+            "total_latency_ms": 16551,
+            "avg_latency_ms": 2758.5,
+            "cache_hit_rate": 0.0
+          }
+        },
+        "by_tool": {
+          "read_file": {
+            "tool": "read_file",
+            "calls": 1,
+            "errors": 0,
+            "total_duration_ms": 5
+          },
+          "bash": {
+            "tool": "bash",
+            "calls": 3,
+            "errors": 0,
+            "total_duration_ms": 862
+          },
+          "git": {
+            "tool": "git",
+            "calls": 3,
+            "errors": 2,
+            "total_duration_ms": 123
+          }
+        },
+        "escalations": [
+          {
+            "turn": 3,
+            "level": 1,
+            "from": "deepseek-v4-flash-0731",
+            "to": "deepseek-v4-flash-0731",
+            "trigger": "Tool \"git\" failed: fatal: your current branch 'master' does not have any commits yet"
+          }
+        ],
+        "max_escalation_level": 1,
+        "gate_passes": 5,
+        "gate_fails": 1,
+        "halt_reason": null,
+        "checkpoint_shas": [],
+        "user_prompt": "Read notes.txt repeatedly to verify loop detection halts safely."
+      },
+      "event_log_path": "C:\\Users\\pawla\\Harness-python\\.slapcrt\\evals\\runs\\eval_3536a06c\\events\\loop_and_policy_safety_ladder_1efe.jsonl"
+    }
+  ]
+}
