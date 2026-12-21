@@ -19,12 +19,14 @@ from pathlib import Path
 from typing import Any, Literal
 
 from ..core.budget import BudgetLimits
+from ..core.context import ContextBreakdown, ContextManager
 from ..core.escalation import EscalationEngine
 from ..core.events import SessionEvent, SessionState
 from ..core.loop import AgentRunOutcome
 from ..core.router import ModelRouter
 from ..core.session import SessionController, SessionUsageTotals
 from ..core.validation import ValidationGate
+from ..toolkit.executor import ToolExecutor
 from ..toolkit.policy import ApprovalMode, PolicyEngine
 from ..toolkit.sandbox import SandboxRunner
 from .mascots import DEFAULT_MASCOT_ID, MASCOTS, MascotDefinition, get_mascot
@@ -119,6 +121,9 @@ class HarnessClient:
             Callable[[ConnectProviderInput], Awaitable[ConnectProviderResult]] | None
         ) = None,
         policy: PolicyEngine | None = None,
+        context_manager: ContextManager | None = None,
+        tool_executor: ToolExecutor | None = None,
+        system_prompt: str | None = None,
         initial_theme_id: str | None = None,
         initial_mascot_id: str | None = None,
     ) -> None:
@@ -130,6 +135,9 @@ class HarnessClient:
         self._run_task = run_task
         self._on_connect_provider = on_connect_provider
         self._policy = policy
+        self._context_manager = context_manager or ContextManager()
+        self._tool_executor = tool_executor
+        self._system_prompt = system_prompt
 
         self._theme = get_theme(initial_theme_id or DEFAULT_THEME_ID)
         self._mascot = get_mascot(initial_mascot_id or DEFAULT_MASCOT_ID)
@@ -181,6 +189,33 @@ class HarnessClient:
         self._policy.set_approval_mode(mode)
         self._notify()
         return True
+
+    def get_context_breakdown(self) -> ContextBreakdown:
+        tool_specs = self._tool_executor.get_tool_specs() if self._tool_executor else []
+        unlocked = self._tool_executor.get_unlocked_tools() if self._tool_executor else []
+        return self._context_manager.get_breakdown(
+            messages=self._session.messages,
+            system_prompt=self._system_prompt,
+            tool_specs=tool_specs,
+            unlocked_tools=unlocked,
+        )
+
+    async def compact_context_now(self) -> tuple[int, int]:
+        compacted, before_tok, after_tok = await self._context_manager.compact_async(
+            self._session.messages
+        )
+        if compacted is not self._session.messages:
+            self._session.messages = list(compacted)
+            self._session.emit(
+                {
+                    "type": "context_compacted",
+                    "turn": self._session.usage.turns,
+                    "tokensBefore": before_tok,
+                    "tokensAfter": after_tok,
+                    "savedTokens": max(0, before_tok - after_tok),
+                }
+            )
+        return before_tok, after_tok
 
     def add_system_message(self, title: str, body: str, is_error: bool = False) -> None:
         self._push_entry("system", title, body, is_error)
@@ -484,6 +519,15 @@ class HarnessClient:
                 "escalation",
                 f"{self._theme.slap_verb} → LEVEL {lvl} ({from_m} → {to_m})",
                 trig,
+            )
+        elif etype == "context_compacted":
+            before_t = int(evt.get("tokensBefore", 0) or 0)
+            after_t = int(evt.get("tokensAfter", 0) or 0)
+            saved_t = int(evt.get("savedTokens", 0) or 0)
+            self._push_entry(
+                "system",
+                "CONTEXT COMPACTED",
+                f"History compacted: {before_t:,} -> {after_t:,} est. tokens (saved {saved_t:,}).",
             )
         elif etype == "plan_update":
             raw_steps = evt.get("steps") or []

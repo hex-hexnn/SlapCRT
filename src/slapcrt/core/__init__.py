@@ -1,5 +1,5 @@
 from .budget import BudgetCheckVerdict, BudgetGuard, BudgetLimits
-from .context import ContextManager
+from .context import ContextBreakdown, ContextManager
 from .escalation import (
     DEFAULT_PERCUSSIVE_PROMPT,
     EscalationDecision,
@@ -32,6 +32,7 @@ __all__ = [
     "BudgetGuard",
     "BudgetLimits",
     "CheckpointRecord",
+    "ContextBreakdown",
     "ContextManager",
     "DEFAULT_PERCUSSIVE_PROMPT",
     "EscalationDecision",

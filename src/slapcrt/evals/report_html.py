@@ -255,6 +255,11 @@ def _format_event_row(idx: int, ev: dict[str, Any]) -> str:
         summary = f"[{ev.get('gate')}] {str(ev.get('verdict', '')).upper()} — {ev.get('details') or 'ok'}"
     elif etype == "escalation":
         summary = f"L{ev.get('level')} ({ev.get('from')} -> {ev.get('to')}) {str(ev.get('trigger', ''))[:140]}"
+    elif etype == "context_compacted":
+        summary = (
+            f"tokens {ev.get('tokensBefore', 0)} -> {ev.get('tokensAfter', 0)} "
+            f"(saved {ev.get('savedTokens', 0)})"
+        )
     elif etype == "circuit_breaker":
         summary = f"HALT ({ev.get('reason')}): {ev.get('details') or ''}"
     else:

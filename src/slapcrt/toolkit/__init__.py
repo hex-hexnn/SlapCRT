@@ -9,6 +9,7 @@ from .executor import (
     ToolCallRequest,
     ToolCallResult,
     ToolExecutor,
+    create_search_tools_tool,
 )
 from .hooks import DeterministicHooksConfig, ShellHooksRunner
 from .mcp_bridge import McpClientLike, McpToolBridge
@@ -82,6 +83,7 @@ __all__ = [
     "create_grep_tool",
     "create_load_skill_tool",
     "create_read_file_tool",
+    "create_search_tools_tool",
     "create_test_runner_tool",
     "create_write_file_tool",
     "is_path_inside_cwd",

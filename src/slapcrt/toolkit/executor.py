@@ -22,7 +22,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from pydantic import ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from ..providers.types import AbortSignal, ToolSpec
 from .hooks import ShellHooksRunner
@@ -74,13 +74,16 @@ class ToolExecutor:
         hooks: ShellHooksRunner | None = None,
         on_ask_permission: PermissionPrompter | None = None,
         abort_siblings_on_error: bool = True,
+        defer_secondary_tools: bool = False,
     ) -> None:
         self._cwd = cwd
         self._policy = policy
         self._hooks = hooks
         self._on_ask_permission = on_ask_permission
         self._abort_siblings_on_error = abort_siblings_on_error
+        self._defer_secondary_tools = defer_secondary_tools
         self._tools: dict[str, Tool[Any]] = {}
+        self._unlocked_tools: set[str] = set()
 
         for t in tools or []:
             self.register(t)
@@ -91,10 +94,54 @@ class ToolExecutor:
     def get_tool(self, name: str) -> Tool[Any] | None:
         return self._tools.get(name)
 
-    def get_tool_specs(self) -> list[ToolSpec]:
-        """Returns tool schemas after filtering out tools denied by `PolicyEngine`."""
-        specs: list[ToolSpec] = []
+    def unlock_tool(self, name: str) -> bool:
+        if name in self._tools:
+            self._unlocked_tools.add(name)
+            return True
+        return False
+
+    def get_unlocked_tools(self) -> list[str]:
+        return sorted(self._unlocked_tools)
+
+    def get_deferred_catalog(self) -> list[tuple[str, str]]:
+        """Returns `(name, category)` for currently deferred tools not yet unlocked."""
+        if not self._defer_secondary_tools:
+            return []
+        out: list[tuple[str, str]] = []
         for tool in self._tools.values():
+            if not tool.deferred or tool.name in self._unlocked_tools:
+                continue
+            if self._policy and not self._policy.is_tool_allowed_in_prompt(tool.name):
+                continue
+            out.append((tool.name, tool.category))
+        return sorted(out)
+
+    def search_tools(self, query: str) -> list[Tool[Any]]:
+        """Finds deferred tools matching `query`, unlocks them for subsequent turns, and returns them."""
+        terms = [t for t in query.lower().split() if t]
+        matches: list[Tool[Any]] = []
+        for tool in self._tools.values():
+            if self._policy and not self._policy.is_tool_allowed_in_prompt(tool.name):
+                continue
+            haystack = f"{tool.name} {tool.category} {tool.description}".lower()
+            if not terms or any(term in haystack for term in terms):
+                if tool.deferred:
+                    self._unlocked_tools.add(tool.name)
+                matches.append(tool)
+        return matches
+
+    def get_tool_specs(self) -> list[ToolSpec]:
+        """Returns tool schemas in deterministic order, omitting locked deferred tools to save tokens."""
+        specs: list[ToolSpec] = []
+        # Stable ordering: core tools first, then unlocked deferred tools alphabetically (preserves prompt cache prefix)
+        ordered = [t for t in self._tools.values() if not t.deferred] + sorted(
+            (t for t in self._tools.values() if t.deferred and t.name in self._unlocked_tools),
+            key=lambda t: t.name,
+        )
+        if not self._defer_secondary_tools:
+            ordered = list(self._tools.values())
+
+        for tool in ordered:
             if self._policy and not self._policy.is_tool_allowed_in_prompt(tool.name):
                 continue
             schema = tool.input_json_schema or pydantic_to_json_schema(tool.schema)
@@ -321,3 +368,41 @@ class ToolExecutor:
                 is_error=True,
                 duration_ms=_elapsed_ms(),
             )
+
+
+class SearchToolsInput(BaseModel):
+    query: str = Field(
+        description="Keyword or capability to search (e.g. 'background', 'memory', 'skill', 'github')"
+    )
+
+
+def create_search_tools_tool(executor: ToolExecutor) -> Tool[Any]:
+    """Creates a lightweight `search_tools` tool that unlocks deferred tools on demand."""
+    from .tool import ToolExecutionOutput
+
+    async def _execute(inp: SearchToolsInput, _ctx: ToolContext) -> ToolExecutionOutput:
+        found = executor.search_tools(inp.query)
+        if not found:
+            catalog = executor.get_deferred_catalog()
+            avail = ", ".join(f"{name} ({cat})" for name, cat in catalog) or "(none)"
+            return ToolExecutionOutput(
+                output=f'No tools matched "{inp.query}". Deferred tools available: {avail}'
+            )
+        lines = [f'Unlocked/matched {len(found)} tool(s) for "{inp.query}":']
+        for t in found:
+            tag = " [unlocked]" if t.deferred else " [core]"
+            lines.append(f"- {t.name}{tag}: {t.description}")
+        return ToolExecutionOutput(output="\n".join(lines))
+
+    return Tool(
+        name="search_tools",
+        description=(
+            "Search and unlock deferred tools (background processes, persistent memory, skills, MCP integrations) "
+            "so their full schemas become available on the next turn."
+        ),
+        schema=SearchToolsInput,
+        is_concurrency_safe=lambda _i: True,
+        execute=_execute,
+        deferred=False,
+        category="core",
+    )

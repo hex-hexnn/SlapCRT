@@ -63,6 +63,34 @@ async def handle_slash_command(raw_input: str, client: HarnessClient) -> bool:
         await client.run_shell_command(arg_str or None)
         return True
 
+    if cmd == "/context":
+        if arg_str.lower() == "compact":
+            before_t, after_t = await client.compact_context_now()
+            saved = max(0, before_t - after_t)
+            if saved == 0:
+                client.add_system_message(
+                    "Context Compaction",
+                    f"History is already compact ({before_t:,} est. tokens).",
+                )
+            return True
+
+        bd = client.get_context_breakdown()
+        unlocked = ", ".join(bd.unlocked_tools) if bd.unlocked_tools else "(none)"
+        client.add_system_message(
+            "Context Window Budget (/context [compact])",
+            "\n".join(
+                [
+                    f"- System Prompt  : ~{bd.system_tokens:,} tok",
+                    f"- Memory Index   : ~{bd.memory_tokens:,} tok",
+                    f"- Tool Schemas   : ~{bd.tools_tokens:,} tok",
+                    f"- Message History: ~{bd.history_tokens:,} tok",
+                    f"- Total Estimated: ~{bd.total_tokens:,} / {bd.threshold_tokens:,} tok (compactions: {bd.compaction_count})",
+                    f"- Unlocked Tools : {unlocked}",
+                ]
+            ),
+        )
+        return True
+
     if cmd == "/mode":
         aliases = {"review": "guarded", "manual": "guarded", "turbo": "overdrive", "yolo": "overdrive"}
         if not arg_str:
@@ -307,6 +335,7 @@ async def handle_slash_command(raw_input: str, client: HarnessClient) -> bool:
                     "/slap [0|1|2|3|reset]     - Escalate model/rigor or return to L0 cheap model",
                     "/reset                    - Immediately drop back to L0 (base/cheap model)",
                     "/mode [guarded|auto|overdrive] - Switch action approval mode",
+                    "/context [compact]        - Inspect context token budget or compact history",
                     "/run [cmd]  or  !<cmd>    - Run a command or the last created file directly",
                     "/halt                     - Emergency circuit breaker + git checkpoint",
                     "/connect [...]            - Configure & save BYOK API key (never logged)",

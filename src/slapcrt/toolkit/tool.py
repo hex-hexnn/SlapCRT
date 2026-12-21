@@ -54,6 +54,8 @@ class Tool[TInput: BaseModel]:
     is_concurrency_safe: Callable[[TInput], bool]
     execute: Callable[[TInput, ToolContext], Awaitable[ToolExecutionOutput]]
     input_json_schema: dict[str, Any] | None = None
+    deferred: bool = False
+    category: str = "core"
 
 
 def pydantic_to_json_schema(model_cls: type[BaseModel]) -> dict[str, Any]:

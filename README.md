@@ -68,32 +68,7 @@ Every task starts on your configured **cheap** tier (`L0`). Whenever verificatio
 
 ## Architecture
 
-`slapcrt.core` is completely decoupled from `Textual` and `Rich`, allowing the same engine to drive the interactive TUI, headless CI runs (`-p`), and automated evaluation suites.
-
-```mermaid
-flowchart TD
-    User["Developer (Textual TUI or Headless CLI)"] --> Client["HarnessClient (Snapshot & Event Bridge)"]
-    Client --> Loop["AgentLoop (Single ReAct Loop)"]
-
-    subgraph Core["slapcrt.core (UI-Agnostic Engine)"]
-        Loop --> Session["SessionController (Strict FSM)"]
-        Loop --> Budget["BudgetGuard & LoopDetector"]
-        Loop --> Router["ModelRouter & EscalationEngine (L0 -> L3 -> L0)"]
-        Loop --> Context["ContextManager & MemoryStore"]
-        Loop --> Gate["ValidationGate (Disk, JSON & Test Runner)"]
-        Session --> Persist["EventLog (JSONL) + SQLite + GitCheckpointer"]
-    end
-
-    subgraph Providers["slapcrt.providers (Async httpx SSE)"]
-        Router --> Prov["Anthropic | OpenAI | OpenAI-Compatible / Local | MockProvider"]
-    end
-
-    subgraph Toolkit["slapcrt.toolkit (Sandboxed Execution)"]
-        Loop --> Exec["ToolExecutor (Parallel Reads + Sequential Mutations)"]
-        Exec --> Policy["PolicyEngine (POSIX & PowerShell Guardrails)"]
-        Policy --> Tools["Built-in Tools | SKILL.md Loader | MCP Bridge | Shell Hooks"]
-    end
-```
+`slapcrt.core` is completely decoupled from `Textual` and `Rich`, allowing the same engine to drive the interactive TUI, headless CI runs (`-p`), and automated evaluation suites across four layers: `core` (ReAct loop, FSM, escalation, gates, memory, JSONL/SQLite persistence), `providers` (async `httpx` SSE adapters), `toolkit` (sandboxed tools, policy modes, skills, MCP), and `tui`/`cli`.
 
 ---
 
@@ -161,6 +136,7 @@ python slapcrt.py -p "Fix failing edge case in parser.py" --test-cmd "pytest -q"
 | `/slap [0\|1\|2\|3\|reset]` | Manually escalate tier or reset to `L0` |
 | `/reset` | Drop back to `L0` (`cheap`) and clear the slap banner |
 | `/mode [guarded\|auto\|overdrive]` | Switch action approval mode (`review` and `turbo` aliases supported) |
+| `/context [compact]` | Inspect context window token budget or manually compact history |
 | `/run [cmd]` or `!<cmd>` | Run a command or the last created/edited file directly |
 | `/gates [json \| test <cmd> \| off]` | Inspect or configure `ValidationGate` rules |
 | `/ladder` / `/budget [usd]` | Inspect active routing ladder or update USD cap |

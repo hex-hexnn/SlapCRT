@@ -109,6 +109,8 @@ def create_load_skill_tool(loader: SkillLoader) -> Tool[Any]:
         schema=LoadSkillInput,
         is_concurrency_safe=lambda _inp: True,
         execute=_execute,
+        deferred=True,
+        category="skills",
     )
 
 

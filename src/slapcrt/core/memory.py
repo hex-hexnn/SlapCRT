@@ -131,6 +131,8 @@ def create_memory_tools(store: MemoryStore) -> list[Tool[Any]]:
             schema=MemoryReadInput,
             is_concurrency_safe=lambda _inp: True,
             execute=_read,
+            deferred=True,
+            category="memory",
         ),
         Tool(
             name="memory_save_fact",
@@ -138,5 +140,7 @@ def create_memory_tools(store: MemoryStore) -> list[Tool[Any]]:
             schema=MemorySaveInput,
             is_concurrency_safe=lambda _inp: False,
             execute=_save,
+            deferred=True,
+            category="memory",
         ),
     ]

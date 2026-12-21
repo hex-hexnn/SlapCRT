@@ -201,6 +201,11 @@ def render_replay_report(
             detail = f"[{evt.get('gate')}] {str(evt.get('verdict', '')).upper()} — {evt.get('details') or 'ok'}"
         elif etype == "escalation":
             detail = f"L{evt.get('level')} ({evt.get('from')} -> {evt.get('to')}): {str(evt.get('trigger', ''))[:70]}"
+        elif etype == "context_compacted":
+            detail = (
+                f"{evt.get('tokensBefore', 0)} -> {evt.get('tokensAfter', 0)} tok "
+                f"(saved {evt.get('savedTokens', 0)})"
+            )
         elif etype == "circuit_breaker":
             detail = f"HALT ({evt.get('reason')}): {evt.get('details') or ''}"
         else:

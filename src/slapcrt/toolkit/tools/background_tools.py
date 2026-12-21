@@ -76,6 +76,8 @@ def create_background_tools(manager: BackgroundProcessManager) -> list[Tool[Any]
             schema=BgStartInput,
             is_concurrency_safe=lambda _i: False,
             execute=_start,
+            deferred=True,
+            category="background",
         ),
         Tool(
             name="bg_logs",
@@ -83,6 +85,8 @@ def create_background_tools(manager: BackgroundProcessManager) -> list[Tool[Any]
             schema=BgLogsInput,
             is_concurrency_safe=lambda _i: True,
             execute=_logs,
+            deferred=True,
+            category="background",
         ),
         Tool(
             name="bg_stop",
@@ -90,5 +94,7 @@ def create_background_tools(manager: BackgroundProcessManager) -> list[Tool[Any]
             schema=BgStopInput,
             is_concurrency_safe=lambda _i: False,
             execute=_stop,
+            deferred=True,
+            category="background",
         ),
     ]

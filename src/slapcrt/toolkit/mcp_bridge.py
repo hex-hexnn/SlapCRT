@@ -85,6 +85,8 @@ class McpToolBridge:
                     input_json_schema=schema,
                     is_concurrency_safe=lambda _inp: False,
                     execute=_make_exec(orig_name),
+                    deferred=True,
+                    category=f"mcp:{self.server_name}",
                 )
             )
 

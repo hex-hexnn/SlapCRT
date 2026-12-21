@@ -63,6 +63,7 @@ from ..toolkit import (
     create_background_tools,
     create_builtin_tools,
     create_load_skill_tool,
+    create_search_tools_tool,
 )
 from ..tui import ConnectProviderInput, ConnectProviderResult, HarnessClient
 
@@ -165,7 +166,9 @@ def create_slapcrt_runtime(
         ],
         policy=policy,
         on_ask_permission=_ask_permission,
+        defer_secondary_tools=True,
     )
+    tool_executor.register(create_search_tools_tool(tool_executor))
 
     is_win = sys.platform == "win32"
     py_exec = f'& "{sys.executable}"' if is_win else f'"{sys.executable}"'
@@ -177,12 +180,20 @@ def create_slapcrt_runtime(
         else f"Environment: {sys.platform} (/bin/sh). Python executable: `{py_exec}`."
     )
 
+    deferred_cats = sorted({cat for _, cat in tool_executor.get_deferred_catalog()})
+    deferred_hint = (
+        f"Additional deferred tools ({', '.join(deferred_cats)}) can be unlocked on demand via `search_tools(query)`."
+        if deferred_cats
+        else ""
+    )
+
     skill_catalog = skill_loader.format_catalog()
     prompt_parts = [
         "You are SlapCRT (`slapcrt`), a disciplined coding agent running inside a deterministic verification harness.",
         "Do NOT call tools for simple greetings, small talk, or general questions — reply directly in plain text unless the user asks you to inspect, modify, or run something in the workspace.",
         "When performing coding tasks, always verify file contents and test results rather than assuming success.",
         shell_hint,
+        deferred_hint,
         f"Workspace directory: {cwd}",
         skill_catalog,
     ]
@@ -285,6 +296,9 @@ def create_slapcrt_runtime(
         run_task=_run_task,
         on_connect_provider=_on_connect,
         policy=policy,
+        context_manager=context_manager,
+        tool_executor=tool_executor,
+        system_prompt=base_system_prompt,
         initial_theme_id=theme_id,
         initial_mascot_id=mascot_id,
     )

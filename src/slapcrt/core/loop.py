@@ -136,10 +136,28 @@ class AgentLoop:
                 ]
                 combined_system = "\n\n".join(sys_parts) if sys_parts else None
 
+                tool_specs = self._tool_runner.get_tool_specs() if self._tool_runner else []
+
                 if self._context_manager is not None:
-                    prep_messages, prep_system = self._context_manager.prepare_messages(
-                        session.messages, combined_system
+                    prep_messages, prep_system, compact_stats = (
+                        await self._context_manager.prepare_messages_async(
+                            session.messages,
+                            combined_system,
+                            tool_specs=tool_specs,
+                        )
                     )
+                    if compact_stats is not None:
+                        before_tok, after_tok = compact_stats
+                        session.messages = list(prep_messages)
+                        session.emit(
+                            {
+                                "type": "context_compacted",
+                                "turn": next_turn,
+                                "tokensBefore": before_tok,
+                                "tokensAfter": after_tok,
+                                "savedTokens": max(0, before_tok - after_tok),
+                            }
+                        )
                 else:
                     prep_messages, prep_system = session.messages, combined_system
 
@@ -147,7 +165,7 @@ class AgentLoop:
                     model=selection.model,
                     messages=prep_messages,
                     system=prep_system,
-                    tools=self._tool_runner.get_tool_specs() if self._tool_runner else [],
+                    tools=tool_specs,
                     temperature=selection.temperature,
                     reasoning_effort=selection.reasoning_effort,
                 )
